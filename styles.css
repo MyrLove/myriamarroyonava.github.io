@@ -171,6 +171,7 @@ img {
     overflow: hidden;
     max-width: 100%;
     box-sizing: border-box;
+    white-space: nowrap;
 }
 
 .btn-primary {
@@ -255,15 +256,15 @@ img {
     width: 100%;
 }
 
-/* --- Signature Logo & Header Navigation --- */
+/* --- Official ReconoSerC Logo & Header Navigation --- */
 .navbar {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     z-index: 1000;
-    padding: 1.1rem 0;
-    background: rgba(253, 251, 247, 0.95);
+    padding: 0.9rem 0;
+    background: rgba(253, 251, 247, 0.96);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid rgba(224, 86, 253, 0.12);
@@ -271,7 +272,7 @@ img {
 }
 
 .navbar.scrolled {
-    padding: 0.75rem 0;
+    padding: 0.65rem 0;
     box-shadow: var(--shadow-sm);
 }
 
@@ -286,16 +287,15 @@ img {
     display: flex;
     align-items: center;
     gap: 0.8rem;
-    max-width: 70%;
 }
 
 .logo-signature-img {
-    height: 48px;
+    height: 56px;
     width: auto;
     max-width: 100%;
     object-fit: contain;
     transition: var(--transition);
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.05));
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.08));
 }
 
 .brand-logo:hover .logo-signature-img {
@@ -329,6 +329,7 @@ img {
     padding: 0.4rem 0.6rem;
     border-radius: var(--radius-sm);
     transition: var(--transition);
+    white-space: nowrap;
 }
 
 .nav-link::after {
@@ -492,6 +493,7 @@ img {
     border-top: 1px solid rgba(45, 52, 54, 0.1);
     font-size: 0.9rem;
     color: var(--color-text-muted);
+    flex-wrap: wrap;
 }
 
 .trust-item {
@@ -949,16 +951,27 @@ img {
 }
 
 .footer-logo-img {
-    height: 55px;
+    height: 64px;
     width: auto;
     object-fit: contain;
     margin-bottom: 0.5rem;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.1));
 }
 
 .footer-tagline {
     margin-top: 0.8rem;
     font-size: 0.92rem;
     color: var(--color-text-muted);
+}
+
+.footer-cedulas-tag {
+    font-size: 0.84rem;
+    color: var(--color-magenta);
+    font-weight: 700;
+    margin-top: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
 }
 
 .footer-content h4 {
@@ -1067,8 +1080,60 @@ img {
     visibility: visible;
 }
 
-/* --- Responsive Layout & Complete Mobile Overflow Fix --- */
-@media (max-width: 992px) {
+/* --- Tablet / iPad Pro Portrait Optimization (Up to 1080px) --- */
+@media (max-width: 1080px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .btn-whatsapp-nav {
+        display: inline-flex;
+        padding: 0.55rem 1.15rem;
+        font-size: 0.86rem;
+    }
+
+    .logo-signature-img {
+        height: 48px;
+    }
+
+    .logo-tag-sub {
+        display: none; /* Hide subtag on tablet to keep header clean and spacious */
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background: var(--bg-primary);
+        flex-direction: column;
+        justify-content: center;
+        padding: 2.5rem;
+        transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.35s ease;
+        transform: translateY(-120%);
+        opacity: 0;
+        pointer-events: none;
+        box-shadow: var(--shadow-lg);
+    }
+
+    .nav-menu.active {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        gap: 2rem;
+        text-align: center;
+    }
+
+    .nav-link {
+        font-size: 1.3rem;
+    }
+
     .hero-grid,
     .about-grid,
     .location-grid {
@@ -1081,7 +1146,7 @@ img {
     }
 
     .hero-subtitle-heading {
-        font-size: 2.6rem;
+        font-size: 2.8rem;
     }
 
     .hero-description {
@@ -1109,11 +1174,6 @@ img {
         grid-template-columns: 1fr 1fr;
     }
 
-    .logo-signature-img {
-        height: 42px;
-    }
-
-    /* Fix floating card overflow on tablet / mobile */
     .experience-card {
         left: 0 !important;
         right: 0 !important;
@@ -1130,49 +1190,6 @@ img {
 
     .services-grid {
         grid-template-columns: 1fr;
-    }
-
-    .hamburger {
-        display: flex;
-    }
-
-    /* Fixed Mobile Navbar Dropdown (No Horizontal Stretch) */
-    .nav-menu {
-        position: fixed;
-        top: 70px;
-        left: 0;
-        right: 0;
-        width: 100%;
-        height: calc(100vh - 70px);
-        background: var(--bg-primary);
-        flex-direction: column;
-        justify-content: center;
-        padding: 2rem;
-        transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.35s ease;
-        transform: translateY(-120%);
-        opacity: 0;
-        pointer-events: none;
-        box-shadow: var(--shadow-lg);
-    }
-
-    .nav-menu.active {
-        transform: translateY(0);
-        opacity: 1;
-        pointer-events: auto;
-    }
-
-    .nav-list {
-        flex-direction: column;
-        gap: 1.8rem;
-        text-align: center;
-    }
-
-    .nav-link {
-        font-size: 1.2rem;
-    }
-
-    .btn-whatsapp-nav {
-        display: none;
     }
 
     .hero-subtitle-heading {
@@ -1193,6 +1210,10 @@ img {
 }
 
 @media (max-width: 576px) {
+    .btn-whatsapp-nav {
+        display: none; /* Hide top whatsapp button on small mobile screens since floating WhatsApp button exists */
+    }
+
     .hero-section {
         padding: 7.5rem 0 3.5rem 0;
     }
@@ -1239,12 +1260,7 @@ img {
     }
 
     .logo-signature-img {
-        height: 36px;
-    }
-
-    .logo-tag-sub {
-        font-size: 0.68rem;
-        padding-left: 0.4rem;
+        height: 42px;
     }
 
     .whatsapp-float-btn {
